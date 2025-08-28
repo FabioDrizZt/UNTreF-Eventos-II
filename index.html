@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos I</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+
+    .success {
+      border-color: green;
+    }
+
+    .fail {
+      border-color: red;
+    }
+  </style>
+
+  <script src="js/script.js" defer></script>
+  <script src="js/formValidation.js" defer></script>
+</head>
+
+<body class="container">
+  <h1>Eventos II</h1>
+
+  <form id="registroForm" novalidate>
+    <!-- Nombre -->
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" placeholder="Tu nombre">
+    <span class="error" id="errorNombre"></span>
+
+    <!-- Email -->
+    <label for="email">Correo electrónico</label>
+    <input type="email" id="email" placeholder="ejemplo@correo.com">
+    <span class="error" id="errorEmail"></span>
+
+    <!-- select -->
+    <label for="color">Color favorito</label>
+    <select id="color">
+      <option value="">Selecciona un color</option>
+      <option value="rojo">Rojo</option>
+      <option value="verde">Verde</option>
+      <option value="azul">Azul</option>
+    </select>
+    <span class="error" id="errorColor"></span>
+
+    <!-- checkboxes -->
+    <fieldset>
+      <legend>Intereses</legend>
+      <label><input type="checkbox" name="intereses" value="deportes"> Deportes</label>
+      <label><input type="checkbox" name="intereses" value="musica"> Música</label>
+      <label><input type="checkbox" name="intereses" value="cine"> Cine</label>
+      <span class="error" id="errorIntereses"></span>
+    </fieldset>
+
+    <!-- radios -->
+    <fieldset>
+      <legend>Género</legend>
+      <label><input type="radio" name="genero" value="masculino"> Masculino</label>
+      <label><input type="radio" name="genero" value="femenino"> Femenino</label>
+      <label><input type="radio" name="genero" value="otro"> Otro</label>
+      <span class="error" id="errorGenero"></span>
+    </fieldset>
+
+    <div class="grid">
+      <button type="submit">Enviar</button>
+      <button type="reset">Limpiar</button>
+    </div>
+
+    <div id="exito" style="color: green; margin-top: 1em;"></div>
+  </form>
+
+  <section>
+    <h2>Eventos del Teclado (Keyboard Events)</h2>
+    <label for="text-input-field">Escribe algo:</label>
+    <input type="text" id="text-input-field" placeholder="Empieza a escribir..." />
+    <p id="last-key-pressed">Última tecla presionada: --</p>
+    <p id="typed-text-display">Texto actual:</p>
+  </section>
+</body>
+
+</html>
